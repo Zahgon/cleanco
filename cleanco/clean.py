@@ -74,42 +74,7 @@ def prepare_default_terms():
 
 def custom_basename(name, terms, suffix=True, prefix=False, middle=False, **kwargs):
     """return cleaned base version of the business name"""
-
-    name = strip_tail(name)
-    nparts = name.split()
-    nname = normalized(name)
-    nnparts = list(map(strip_punct, nname.split()))
-    nnsize = len(nnparts)
-
-    if suffix:
-        for termsize, termparts in terms:
-            if nnparts[-termsize:] == termparts:
-                del nnparts[-termsize:]
-                del nparts[-termsize:]
-
-    if prefix:
-        for termsize, termparts in terms:
-            if nnparts[:termsize] == termparts:
-                del nnparts[:termsize]
-                del nparts[:termsize]
-
-    if middle:
-        for termsize, termparts in terms:
-            if termsize > 1:
-                sizediff = nnsize - termsize
-                if sizediff > 1:
-                    for i in range(0, nnsize-termsize+1):
-                        if termparts == nnparts[i:i+termsize]:
-                            del nnparts[i:i+termsize]
-                            del nparts[i:i+termsize]
-            else:
-                if termparts[0] in nnparts[1:-1]:
-                    idx = nnparts[1:-1].index(termparts[0])
-                    del nnparts[idx+1]
-                    del nparts[idx+1]
-
-
-    return strip_tail(" ".join(nparts))
+    pass
 
 
 # convenience for most common use cases that don't parametrize base name extraction
